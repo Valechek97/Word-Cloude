@@ -78,14 +78,6 @@
             color: #047857;
             min-height: 1.2em;
         }
-        #qr-preview {
-            margin-top: 1.5rem;
-            display: none;
-            padding-top: 1rem;
-            border-top: 1px dashed #d1d5db;
-        }
-        #qr-preview p { font-size: 0.8rem; color: #6b7280; margin-bottom: 0.5rem; }
-        #qr-preview img { width: 140px; height: 140px; }
     </style>
 </head>
 <body>
@@ -102,11 +94,6 @@
         <input type="text" id="wordInput" placeholder="Введите слово..." maxlength="20" autocomplete="off">
         <button id="submitBtn" onclick="submitWord()">Отправить</button>
         <div id="status"></div>
-
-        <div id="qr-preview">
-            <p>Отсканируйте QR-код для входа:</p>
-            <img id="qr-img" src="" alt="QR Code">
-        </div>
     </div>
 
     <script type="module">
@@ -142,11 +129,6 @@
             }
         }
         updateButtonState();
-
-        // 🔴 Замените на реальный URL вашей страницы display.html
-        const displayUrl = 'https://your-project.web.app/display.html';
-        document.getElementById('qr-img').src = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(displayUrl)}`;
-        document.getElementById('qr-preview').style.display = 'block';
 
         window.submitWord = async function() {
             const word = wordInput.value.trim();
