@@ -40,17 +40,38 @@
             height: auto;
             opacity: 0.9;
         }
+        #clearBtn {
+            position: absolute;
+            bottom: 24px;
+            right: 24px;
+            z-index: 30;
+            padding: 0.7rem 1.2rem;
+            font-size: 0.9rem;
+            background-color: #ef4444;
+            color: white;
+            border: none;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            font-weight: 600;
+            opacity: 0.85;
+            transition: opacity 0.2s, background-color 0.2s;
+        }
+        #clearBtn:hover {
+            opacity: 1;
+            background-color: #dc2626;
+        }
     </style>
 </head>
 <body>
     <img src="logo.png" alt="Логотип" id="logo-corner">
     <div id="question">Ваши ожидания на сегодня</div>
     <div id="canvas-container"></div>
+    <button id="clearBtn" title="Очистить все слова">🗑️ Очистить облако</button>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/wordcloud2.js/1.1.0/wordcloud2.min.js"></script>
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-app.js";
-        import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-database.js";
+        import { getDatabase, ref, onValue, remove } from "https://www.gstatic.com/firebasejs/9.23.0/firebase-database.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyAqa3fQ8WZeOYr2bcW2Mr0bMSJRU_6hSqU",
@@ -122,6 +143,18 @@
                 origin: [window.innerWidth / 2, window.innerHeight / 2],
                 clearCanvas: true
             });
+        });
+
+        // Кнопка полной очистки облака
+        document.getElementById('clearBtn').addEventListener('click', async () => {
+            if (!confirm('Удалить все слова из облака? Это действие нельзя отменить.')) return;
+            try {
+                await remove(ref(db, 'words'));
+                container.innerHTML = '';
+            } catch (error) {
+                console.error('Ошибка очистки:', error);
+                alert('Не удалось очистить облако. Проверьте консоль.');
+            }
         });
 
         window.addEventListener('resize', () => {
